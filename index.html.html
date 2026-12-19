@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRAMEDROP — Catálogo Gamer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       PALETA SÓLIDA SEM DEGRADÊ:
+       - Laranja principal: #ea580c / Laranja intenso: #c2410c
+       - Ciano claro: #67e8f9 / Ciano claro suave: #a5f3fc / Texto sobre ciano: #083344
+       - Fundo de catálogo: #f8fafc e cards em #ffffff
+       ===================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --purple: #ea580c;
+      --purple-hover: #c2410c;
+      --purple-soft: #ffedd5;
+      --cyan-light: #67e8f9;
+      --cyan-pale: #cffafe;
+      --cyan-ink: #083344;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+    }
+
+    /* Topo fixo simples estilo catálogo / iFood */
+    .header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      background-color: var(--purple);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 8px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--purple);
+      letter-spacing: -0.02em;
+    }
+
+    .header-search {
+      flex: 1 1 320px;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px 6px 2px 14px;
+    }
+
+    .header-search:focus-within {
+      border-color: var(--purple);
+      background-color: #ffffff;
+    }
+
+    .header-search input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 9px 8px;
+      outline: none;
+    }
+
+    .clear-search-btn {
+      border: none;
+      background-color: var(--cyan-pale);
+      color: var(--cyan-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-block;
+    }
+
+    .header-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--purple-soft);
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Container principal */
+    .main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Faixa de destaque simples (sem degradê) */
+    .banner {
+      background-color: var(--purple);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background-color: var(--cyan-light);
+      color: var(--cyan-ink);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .banner h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .banner p {
+      font-size: 0.9rem;
+      color: var(--purple-soft);
+      max-width: 680px;
+    }
+
+    .banner-pill {
+      background-color: var(--cyan-pale);
+      color: var(--cyan-ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    /* Barra horizontal de categorias estilo iFood */
+    .categories-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      flex: 0 0 auto;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .cat-btn.active {
+      background-color: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .cat-count {
+      background-color: var(--cyan-pale);
+      color: var(--cyan-ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .cat-btn.active .cat-count {
+      background-color: var(--cyan-light);
+      color: var(--cyan-ink);
+    }
+
+    /* Seções por categoria quando "Todos" está selecionado */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--purple-soft);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 18px;
+      background-color: var(--purple);
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .section-link-btn {
+      background-color: var(--cyan-pale);
+      color: var(--cyan-ink);
+      border: none;
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-link-btn:hover {
+      background-color: var(--cyan-light);
+    }
+
+    /* Grade de itens */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    .card-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-soft);
+      overflow: hidden;
+    }
+
+    .card-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .store-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background-color: var(--cyan-light);
+      color: var(--cyan-ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .highlight-badge {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background-color: var(--purple-soft);
+      color: var(--purple);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-bottom {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .affiliate-btn {
+      text-decoration: none;
+      background-color: var(--purple);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .affiliate-btn:hover {
+      background-color: var(--purple-hover);
+    }
+
+    .empty-state {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer span {
+      color: var(--purple);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO ESTILO CATÁLOGO -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo-wrap" href="#" id="linkTopo">
+        <span class="logo-mark" id="siglaMarca">FD</span>
+        <span class="logo-name" id="nomeMarca">FRAMEDROP</span>
+      </a>
+
+      <div class="header-search">
+        <input
+          type="text"
+          id="campoBusca"
+          placeholder="Buscar periférico, monitor, controle, cadeira ou loja..."
+          aria-label="Buscar produtos"
+        />
+        <button type="button" class="clear-search-btn" id="limparBusca">Limpar</button>
+      </div>
+
+      <div class="header-info" id="contadorGeral">45 itens</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- FAIXA DE APRESENTAÇÃO DO CATÁLOGO -->
+    <section class="banner">
+      <div>
+        <span class="banner-tag" id="tagBanner">Catálogo Gamer</span>
+        <h1 id="tituloBanner">FRAMEDROP — Achados e equipamentos para o seu setup</h1>
+        <p id="descricaoBanner">
+          Navegue pelas categorias como em um catálogo de compras e clique em "Ver loja" para abrir o seu link de afiliado.
+        </p>
+      </div>
+      <div class="banner-pill" id="avisoBanner">50 itens cadastrados no código</div>
+    </section>
+
+    <!-- CATEGORIAS HORIZONTAIS -->
+    <nav class="categories-bar" id="barraCategorias" aria-label="Categorias de produtos"></nav>
+
+    <!-- ÁREA DE PRODUTOS -->
+    <section id="areaCatalogo"></section>
+  </main>
+
+  <footer class="footer">
+    <p id="rodapeTexto"><span>FRAMEDROP</span> — Catálogo de links de afiliado para setup gamer.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAÇÕES GERAIS DO CATÁLOGO
+    // =========================================================================
+    const DADOS_CATALOGO = {
+      sigla: "FD",
+      nome: "FRAMEDROP",
+      tagBanner: "Catálogo Gamer",
+      tituloBanner: "FRAMEDROP — Achados e equipamentos para o seu setup",
+      descricaoBanner: 'Navegue pelas categorias como em um catálogo de compras e clique em "Ver loja" para abrir o seu link de afiliado.',
+      avisoBanner: "45 itens cadastrados no código",
+      rodapeTexto: "<span>FRAMEDROP</span> — Catálogo de links de afiliado para setup gamer."
+    };
+
+    // =========================================================================
+    // 2. LISTA COM 45 ITENS GAMER (9 CATEGORIAS x 5 ITENS CADA)
+    //    Onde colocar seus links e imagens:
+    //    - imagem: coloque a URL da foto do produto ou caminho local (ex: "imgs/mouse1.jpg")
+    //    - linkAfiliado: coloque o seu link de afiliado completo
+    // =========================================================================
+    const ITENS_GAMER = [
+      // --- MOUSES (5) ---
+      {
+        id: 1,
+        categoria: "Mouses",
+        loja: "Mercado Livre",
+        destaque: "Mais pedido",
+        nome: "Mouse Sem Fio ",
+        descricao: "Sensor de alta precisão, pegada confortável.",
+        preco: "R$ 72,33",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_942955-MLA95935530459_102025-F.webp",
+        linkAfiliado: "https://meli.la/2faYGGV"
+      },
+      {
+        id: 2,
+        categoria: "Mouses",
+        loja: "Mercado Livre",
+        destaque: "FPS",
+        nome: "Mouse Gamer Attack Shark v3pro",
+        descricao: "Resposta rápida para jogos competitivo, sem cabo, com base de carga.",
+        preco: "R$ 194,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_767314-MLA121663025894_122026-F.webp",
+        linkAfiliado: "https://meli.la/2GPpk6M"
+      },
+      {
+        id: 3,
+        categoria: "Mouses",
+        loja: "Mercado Livre",
+        destaque: "Custo-benefício",
+        nome: "Mouse Gamer com Base de Carga",
+        descricao: "Acompanha dock de carregamento para deixar sempre pronto na mesa.",
+        preco: "R$ 177,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_712379-MLA111715244952_062026-F.webp",
+        linkAfiliado: "https://meli.la/2o5dD2b"
+      },
+      {
+        id: 4,
+        categoria: "Mouses",
+        loja: "Mercado Livre",
+        destaque: "Ergonômico",
+        nome: "Mouse Ergonômico",
+        descricao: "Formato anatômico para longas horas de uso sem cansar o pulso.",
+        preco: "R$ 269,91",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_778957-MLA99483944292_112025-F.webp",
+        linkAfiliado: " https://meli.la/2EYgYqn"
+      },
+      {
+        id: 5,
+        categoria: "Mouses",
+        loja: "Mercado Livre",
+        destaque: "botões customizaveis",
+        nome: "Mouse Gamer Botões customizaveis.",
+        descricao: "mouse gamer com fio.",
+        preco: "R$ 272,47",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_800332-MLA123993749603_122026-F.webp",
+        linkAfiliado: " https://meli.la/11FoALB"
+      },
+
+      // --- TECLADOS (5) ---
+      {
+        id: 6,
+        categoria: "Teclados",
+        loja: "Mercado Livre",
+        destaque: "Destaque",
+        nome: "Teclado Mecânico 75% Hot-Swap",
+        descricao: "Tamanho compacto com setas e teclas de função, fácil de trocar switches.",
+        preco: "R$ 434,99",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_927177-MLA114000212846_072026-F.webp",
+        linkAfiliado: "https://meli.la/1yk3Wjt"
+      },
+      {
+        id: 7,
+        categoria: "Teclados",
+        loja: "Mercado Livre",
+        destaque: "Rápido",
+        nome: "Teclado 60% Switch Magnético",
+        descricao: "Acionamento rápido e visual limpo para liberar espaço do mouse.",
+        preco: "R$ 287,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_674967-MLA115892401146_092026-F.webp",
+        linkAfiliado: "https://meli.la/29zS8v1"
+      },
+      {
+        id: 8,
+        categoria: "Teclados",
+        loja: "Mercado Livre",
+        destaque: "promoção",
+        nome: "Teclado Mecânico",
+        descricao: "Toque linear e macio.",
+        preco: "R$ 627,41",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_614586-MLA116506738383_082026-F.webp",
+        linkAfiliado: "https://meli.la/2Xmo9vL"
+      },
+      {
+        id: 9,
+        categoria: "Teclados",
+        loja: "Mercado Livre",
+        destaque: "Perfil baixo",
+        nome: "Teclado Low Profile Sem Fio",
+        descricao: "Teclas baixas e digitação confortável para jogar e trabalhar.",
+        preco: "R$ 224,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_905301-MLU75482308605_032024-F.webp",
+        linkAfiliado: "https://meli.la/2wATxGr"
+      },
+      {
+        id: 10,
+        categoria: "Teclados",
+        loja: "Mercado Livre",
+        destaque: "ABNT2",
+        nome: "Teclado Mecânico ABNT2",
+        descricao: "bonito, bom e barato.",
+        preco: "R$ 226,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_909911-MLA96155454189_102025-F.webp",
+        linkAfiliado: "https://meli.la/2SZhVw9"
+      },
+
+      // --- HEADSETS (5) ---
+      {
+        id: 11,
+        categoria: "Headsets",
+        loja: "Mercado Livre",
+        destaque: "promoção",
+        nome: "Headset Wireless 2.4GHz Gamer",
+        descricao: "Áudio sem atraso perceptível, microfone claro e boa autonomia.",
+        preco: "R$ 219,99",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_958246-MLA105361306359_012026-F.webp",
+        linkAfiliado: "https://meli.la/2XoM9Gy"
+      },
+      {
+        id: 12,
+        categoria: "Headsets",
+        loja: "Mercado Livre",
+        destaque: "Custo-benefício",
+        nome: "Headset Gamer USB Surround 7.1",
+        descricao: "Conchas macias e som definido para ouvir passos em partidas online.",
+        preco: "R$ 233,06",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_890818-MLA95401269586_102025-F.webp",
+        linkAfiliado: "https://meli.la/2zLNe6f"
+      },
+      {
+        id: 13,
+        categoria: "Headsets",
+        loja: "Mercado Livre",
+        destaque: "Multiplataforma",
+        nome: "Headset P2 para PC e Consoles",
+        descricao: "Funciona direto no PC, PlayStation, Xbox e controles com entrada P2.",
+        preco: "R$ 279,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_616754-MLA99967284713_112025-F.webp",
+        linkAfiliado: "https://meli.la/11WcaeW"
+      },
+      {
+        id: 14,
+        categoria: "Headsets",
+        loja: "Mercado Livre",
+        destaque: "Leve",
+        nome: "Fone Intra-Auricular Gamer",
+        descricao: "Compacto, e entrega boa clareza sonora.",
+        preco: "R$ 57,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_639143-MLA112771741164_062026-F.webp",
+        linkAfiliado: "https://meli.la/26BCMFf"
+      },
+      {
+        id: 15,
+        categoria: "Headsets",
+        loja: "Mercado Livre",
+        destaque: "Tri-mode",
+        nome: "Headset Bluetooth",
+        descricao: "Alterna fácil entre o computador e o celular com conexão estável.",
+        preco: "R$ 288,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_955413-MLA120320515968_112026-F.webp",
+        linkAfiliado: "https://meli.la/2onku7C"
+      },
+
+      // --- MONITORES (5) ---
+      {
+        id: 16,
+        categoria: "Monitores",
+        loja: "Mercado Livre",
+        destaque: "180Hz",
+        nome: "Monitor Gamer 24'' IPS 180Hz",
+        descricao: "Cores equilibradas e alta taxa de atualização para jogos fluidos.",
+        preco: "R$ 911,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_817281-MLA107167838581_022026-F.webp",
+        linkAfiliado: "https://meli.la/2GK228h"
+      },
+      {
+        id: 17,
+        categoria: "Monitores",
+        loja: "Mercado Livre",
+        destaque: "Quad HD",
+        nome: "Monitor Gamer 27'' QHD 165Hz",
+        descricao: "Mais definição de imagem e espaço de tela para jogos e edição.",
+        preco: "R$ 1.203,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_987462-MLA99509630578_112025-F.webp",
+        linkAfiliado: "https://meli.la/11rNfVi"
+      },
+      {
+        id: 18,
+        categoria: "Monitores",
+        loja: "Mercado Livre",
+        destaque: "240Hz",
+        nome: "Monitor Gamer 24.5'' 240Hz 1ms",
+        descricao: "Focado em velocidade de quadro para quem joga títulos competitivos.",
+        preco: "R$ 775,99",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_856612-MLB120992133613_112026-F-zedge-monitor-gamer-ips-ug25-245--240hz-1ms-fhd.webp",
+        linkAfiliado: "https://meli.la/1ZkzyMf"
+      },
+      {
+        id: 19,
+        categoria: "Monitores",
+        loja: "Mercado Livre",
+        destaque: "Ultrawide",
+        nome: "Monitor Ultrawide 29'' Full HD",
+        descricao: "Tela mais larga para simuladores, corridas e várias janelas abertas.",
+        preco: "R$ 1.913,24",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_774096-MLA96608370183_102025-F.webp",
+        linkAfiliado: "https://meli.la/2ejTm8o"
+      },
+      {
+        id: 20,
+        categoria: "Monitores",
+        loja: "Mercado Livre",
+        destaque: "Curvo",
+        nome: "Monitor Gamer Curvo 27'' 180Hz",
+        descricao: "Curvatura suave que ajuda na imersão em jogos de aventura e corrida.",
+        preco: "R$ 778,70",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_694664-MLA120135515096_112026-F.webp",
+        linkAfiliado: "https://meli.la/1JWUR6o"
+      },
+
+      // --- CONTROLES (5) ---
+      {
+        id: 21,
+        categoria: "Controles",
+        loja: "Mercado Livre",
+        destaque: "Hall Effect",
+        nome: "Controle Sem Fio Hall Effect",
+        descricao: "Analógicos com sensor magnético para maior durabilidade no dia a dia.",
+        preco: "R$ 279/199",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_971616-MLA115617640902_092026-F.webp",
+        linkAfiliado: "https://meli.la/21kr4nK"
+      },
+      {
+        id: 22,
+        categoria: "Controles",
+        loja: "Mercado Livre",
+        destaque: "Botões traseiros",
+        nome: "Controle Gamer com botões traseiros",
+        descricao: "Botões extras na parte de trás para facilitar comandos sem tirar o dedo.",
+        preco: "R$ 915,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_888950-MLA91163399058_092025-F.webp",
+        linkAfiliado: "https://meli.la/2ewrDeu"
+      },
+      {
+        id: 23,
+        categoria: "Controles",
+        loja: "Mercado Livre",
+        destaque: "Com base",
+        nome: "Controle Sem Fio com Dock",
+        descricao: "Vem com base de apoio e recarga para deixar organizado na mesa.",
+        preco: "R$ 525/477,75",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_697137-MLA113442533788_072026-F.webp",
+        linkAfiliado: "https://meli.la/18A1uV1"
+      },
+      {
+        id: 24,
+        categoria: "Controles",
+        loja: "Mercado Livre",
+        destaque: "PC e Xbox",
+        nome: "Controle Sem Fio Estilo Xbox",
+        descricao: "Compatibilidade direta com Windows e jogos que reconhecem controle padrão.",
+        preco: "R$ 349,99/249",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_784848-MLA118032006987_092026-F.webp",
+        linkAfiliado: "https://meli.la/18saSRh"
+      },
+      {
+        id: 25,
+        categoria: "Controles",
+        loja: "Mercado Livre",
+        destaque: "DualSence",
+        nome: "Controle PS5",
+        descricao: "controle sem fio proprio pra PS5.",
+        preco: "R$ 562,02/451",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_773668-MLA123448241961_122026-F.webp",
+        linkAfiliado: "https://meli.la/21CcxSd"
+      },
+
+      // --- CADEIRAS (5) ---
+      {
+        id: 26,
+        categoria: "Cadeiras",
+        loja: "Mercado Livre",
+        destaque: "Tela mesh",
+        nome: "Cadeira Ergonômica Tela Mesh",
+        descricao: "Encosto ventilado com apoio de lombar para quem passa horas no PC.",
+        preco: "R$ 699,90/359,76",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_834536-MLA113207984782_072026-F.webp",
+        linkAfiliado: " https://meli.la/1zaS6Pw"
+      },
+      {
+        id: 27,
+        categoria: "Cadeiras",
+        loja: "Mercado Livre",
+        destaque: "Tecido",
+        nome: "Cadeira Gamer em Tecido",
+        descricao: "Acabamento em tecido respirável, ajuste de altura e encosto reclinável.",
+        preco: "R$ 2.299,00/1.299,99",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_946586-MLB122776210609_112026-F.webp",
+        linkAfiliado: "https://meli.la/1MEqsyM"
+      },
+      {
+        id: 28,
+        categoria: "Cadeiras",
+        loja: "Mercado Livre",
+        destaque: "Com apoio",
+        nome: "Cadeira Ergonômica com Apoio de Pés",
+        descricao: "Apoio retrátil para relaxar nos intervalos entre partidas e vídeos.",
+        preco: "R$ 933,20/579,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_629145-MLA96567996718_112025-F.webp",
+        linkAfiliado: " https://meli.la/2DwWA9r"
+      },
+      {
+        id: 29,
+        categoria: "Cadeiras",
+        loja: "Mercado Livre",
+        destaque: "Braços 3D",
+        nome: "Cadeira Gamer Braços Ajustáveis 3D",
+        descricao: "Permite regular altura e ângulo dos braços para alinhar ao teclado.",
+        preco: "R$ 1.115/949,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_812400-MLA124055278639_122026-F.webp",
+        linkAfiliado: "https://meli.la/2Sqs5F9"
+      },
+      {
+        id: 30,
+        categoria: "Cadeiras",
+        loja: "Mercado Livre",
+        destaque: "Custo beneficio",
+        nome: "Cadeira gamer barata",
+        descricao: "Cadeira gamer de couro sintetico.",
+        preco: "R$ 679,99/459,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_793879-MLB119429928440_112026-F.webp",
+        linkAfiliado: " https://meli.la/1Lh6byw"
+      },
+
+      // --- CELULARES GAMERS (5) ---
+      {
+        id: 31,
+        categoria: "Celulares Gamers",
+        loja: "Mercado Livre",
+        destaque: "Alto FPS",
+        nome: "Celular POCO X8 pro",
+        descricao: "Processador potente e tela fluida para rodar jogos pesados sem travar.",
+        preco: "R$ 3.275",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_721756-MLA108311871308_032026-F.webp",
+        linkAfiliado: "https://meli.la/2DBZKpD"
+      },
+      {
+        id: 32,
+        categoria: "Celulares Gamers",
+        loja: "Mercado Livre",
+        destaque: "Custo-benefício",
+        nome: "POCO X7",
+        descricao: "Boa memória e armazenamento para vários jogos instalados ao mesmo tempo.",
+        preco: "R$ 2.849,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_961947-MLA99489107750_112025-F.webp",
+        linkAfiliado: "https://meli.la/1Pqhgbt"
+      },
+      {
+        id: 33,
+        categoria: "Celulares Gamers",
+        loja: "Mercado Livre",
+        destaque: "Tela AMOLED",
+        nome: "RedMagic 12 pro",
+        descricao: "Cores vibrantes e resposta ao toque ultrarrápida para jogos competitivos.",
+        preco: "R$ 9.194/7.999",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_829199-MLB120717990221_112026-F-celulares-e-telefones-redmagic-12-pro-12256gb-185hz-8400mah.webp",
+        linkAfiliado: "https://meli.la/2meUFnZ"
+      },
+      {
+        id: 34,
+        categoria: "Celulares Gamers",
+        loja: "Mercado Livre",
+        destaque: "Jogatina boa",
+        nome: "Smartphone Gamer fps Rápido",
+        descricao: "Autonomia para jogar com muito fps.",
+        preco: "R$ 4.135",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_809639-MLA109613384105_032026-F.webp",
+        linkAfiliado: "https://meli.la/1pGM3SH"
+      },
+      {
+        id: 35,
+        categoria: "Celulares Gamers",
+        loja: "Mercado Livre",
+        destaque: "Refrigeração",
+        nome: "RedMagic 11s pro",
+        descricao: "Sistema de dissipação térmica que mantém o desempenho estável.",
+        preco: "R$ 8.160/7.180,80",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_786659-MLB115860304701_082026-F-redmagic-11s-pro-685-144hz-80w-7500mah-16512gb-pretoprata.webp",
+        linkAfiliado: "https://meli.la/28Bu8qg"
+      },
+
+      // --- HARDWARE (5) ---
+      {
+        id: 36,
+        categoria: "Hardware",
+        loja: "Mercado Livre",
+        destaque: "1TB",
+        nome: "SSD NVMe 1TB",
+        descricao: "Mais espaço e velocidade para instalar jogos pesados e abrir rápido.",
+        preco: "R$ 1.079",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_930129-MLU78451929490_082024-F.webp",
+        linkAfiliado: "https://meli.la/1Fe3StS"
+      },
+      {
+        id: 37,
+        categoria: "Hardware",
+        loja: "Mercado Livre",
+        destaque: "Dual channel",
+        nome: "Kit Memória RAM 16GB (2x8GB) DDR4",
+        descricao: "Dois pentes para trabalhar em dual channel e manter o sistema fluido.",
+        preco: "R$ 1.771,54",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_794225-CBT118980532503_102026-F.webp",
+        linkAfiliado: "https://meli.la/2Rz99xS"
+      },
+      {
+        id: 38,
+        categoria: "Hardware",
+        loja: "Mercado Livre",
+        destaque: "5060",
+        nome: "placa de video Nvidia 5060",
+        descricao: "sem fps baixo apenas jogatina.",
+        preco: "R$ 4.046",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_901198-MLA99972929477_112025-F.webp",
+        linkAfiliado: "https://meli.la/12hjP6Q"
+      },
+      {
+        id: 39,
+        categoria: "Hardware",
+        loja: "Mercado Livre",
+        destaque: "Ventilação",
+        nome: "Kit 3 Ventoinhas 120mm para Gabinete",
+        descricao: "Melhora a troca de ar dentro do gabinete com funcionamento discreto.",
+        preco: "R$ 180,00/97,20",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_714081-MLA100079441801_122025-F.webp",
+        linkAfiliado: "https://meli.la/2QGP84E"
+      },
+      {
+        id: 40,
+        categoria: "Hardware",
+        loja: "Mercado Livre",
+        destaque: "resfriamento",
+        nome: "Pasta Térmica Alta Condutividade",
+        descricao: "Boa opção para troca preventiva na limpeza anual do PC gamer.",
+        preco: "R$ 57,43",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_825376-MLA112814149704_072026-F.webp",
+        linkAfiliado: " https://meli.la/2Db31m4"
+      },
+
+      // --- ACESSÓRIOS (5) ---
+      {
+        id: 41,
+        categoria: "Acessórios",
+        loja: "Mercado Livre",
+        destaque: "90x40cm",
+        nome: "Mousepad Grande 90x40cm Borda Costurada",
+        descricao: "Cobre boa parte da mesa e evita que as bordas desfiem com o tempo.",
+        preco: "R$ 42,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_749812-MLA112270921997_052026-F.webp",
+        linkAfiliado: " https://meli.la/2D2aipK"
+      },
+      {
+        id: 42,
+        categoria: "Acessórios",
+        loja: "Mercado Livre",
+        destaque: "Articulado",
+        nome: "Suporte Articulado a Gás para Monitor",
+        descricao: "Libera espaço na bancada e permite ajustar altura e distância.",
+        preco: "R$ 250,90/140,99",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_760778-MLA121600951632_122026-F.webp",
+        linkAfiliado: "https://meli.la/1mkKpgR"
+      },
+      {
+        id: 43,
+        categoria: "Acessórios",
+        loja: "Mercado Livre",
+        destaque: "Portas USB",
+        nome: "Hub USB 3.0 com 7 Portas e Chaves",
+        descricao: "Facilita conectar receptores, pendrives e controles sem ficar atrás do PC.",
+        preco: "R$ 69,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_624764-MLA97655574214_112025-F.webp",
+        linkAfiliado: "https://meli.la/1NT3SVH"
+      },
+      {
+        id: 44,
+        categoria: "Acessórios",
+        loja: "Mercado Livre",
+        destaque: "Organização",
+        nome: "Calha Organizadora de Cabos para Mesa",
+        descricao: "Esconde cabos e régua de tomadas para deixar o setup mais limpo.",
+        preco: "R$ 49,00",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_637033-MLA113205636369_062026-F.webp",
+        linkAfiliado: " https://meli.la/29QQpLg"
+      },
+      {
+        id: 45,
+        categoria: "Acessórios",
+        loja: "Mercado Livre",
+        destaque: "Suporte",
+        nome: "Suporte de Mesa para Headset Gamer",
+        descricao: "Mantém o fone fora do caminho quando você não está jogando.",
+        preco: "R$ 34,90/19,90",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_893611-MLA111824881834_062026-F.webp",
+        linkAfiliado: "https://meli.la/1iGvoJw$0"
+      }
+    ];
+
+    // =========================================================================
+    // 3. RENDERIZAÇÃO DO CATÁLOGO (CATEGORIAS, BUSCA E CARDS)
+    // =========================================================================
+    (function inicializarCatalogo() {
+      // Preenche textos principais
+      document.getElementById("siglaMarca").textContent = DADOS_CATALOGO.sigla;
+      document.getElementById("nomeMarca").textContent = DADOS_CATALOGO.nome;
+      document.getElementById("tagBanner").textContent = DADOS_CATALOGO.tagBanner;
+      document.getElementById("tituloBanner").textContent = DADOS_CATALOGO.tituloBanner;
+      document.getElementById("descricaoBanner").textContent = DADOS_CATALOGO.descricaoBanner;
+      document.getElementById("avisoBanner").textContent = DADOS_CATALOGO.avisoBanner;
+      document.getElementById("rodapeTexto").innerHTML = DADOS_CATALOGO.rodapeTexto;
+
+      const barraCategorias = document.getElementById("barraCategorias");
+      const areaCatalogo = document.getElementById("areaCatalogo");
+      const campoBusca = document.getElementById("campoBusca");
+      const limparBusca = document.getElementById("limparBusca");
+      const contadorGeral = document.getElementById("contadorGeral");
+      const linkTopo = document.getElementById("linkTopo");
+
+      let categoriaSelecionada = "Todos";
+      const categoriasUnicas = ["Todos", ...new Set(ITENS_GAMER.map(item => item.categoria))];
+
+      function criarCardHTML(item) {
+        const fallbackImg = "https://placehold.co/600x375/ffedd5/ea580c?text=FRAMEDROP";
+        return `
+          <article class="card">
+            <div class="card-thumb-wrap">
+              <img
+                src="${item.imagem}"
+                alt="${item.nome}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+              />
+              <span class="store-badge">${item.loja}</span>
+              ${item.destaque ? `<span class="highlight-badge">${item.destaque}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${item.nome}</h3>
+              <p class="card-desc">${item.descricao}</p>
+              <div class="card-bottom">
+                <span class="price-text">${item.preco}</span>
+                <a
+                  class="affiliate-btn"
+                  href="${item.linkAfiliado}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver loja
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function desenharCategorias() {
+        barraCategorias.innerHTML = categoriasUnicas.map(cat => {
+          const totalCat = cat === "Todos"
+            ? ITENS_GAMER.length
+            : ITENS_GAMER.filter(i => i.categoria === cat).length;
+          const ativa = cat === categoriaSelecionada ? "active" : "";
+          return `
+            <button type="button" class="cat-btn ${ativa}" data-cat="${cat}">
+              <span>${cat}</span>
+              <span class="cat-count">${totalCat}</span>
+            </button>
+          `;
+        }).join("");
+
+        barraCategorias.querySelectorAll(".cat-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            categoriaSelecionada = btn.getAttribute("data-cat");
+            desenharCategorias();
+            desenharProdutos();
+          });
+        });
+      }
+
+      function desenharProdutos() {
+        const termo = campoBusca.value.trim().toLowerCase();
+        limparBusca.classList.toggle("visible", termo.length > 0);
+
+        const filtrados = ITENS_GAMER.filter(item => {
+          const porCategoria = categoriaSelecionada === "Todos" || item.categoria === categoriaSelecionada;
+          const porBusca =
+            !termo ||
+            item.nome.toLowerCase().includes(termo) ||
+            item.descricao.toLowerCase().includes(termo) ||
+            item.loja.toLowerCase().includes(termo) ||
+            item.categoria.toLowerCase().includes(termo) ||
+            (item.destaque && item.destaque.toLowerCase().includes(termo));
+          return porCategoria && porBusca;
+        });
+
+        contadorGeral.textContent = `${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}`;
+
+        if (filtrados.length === 0) {
+          areaCatalogo.innerHTML = `
+            <div class="empty-state">
+              <strong>Nenhum item encontrado</strong>
+              <p>Tente buscar por outro termo ou clique em "Todos" nas categorias.</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Quando estiver em "Todos" e sem busca, organiza por seções como um catálogo real
+        if (categoriaSelecionada === "Todos" && !termo) {
+          const secoes = [...new Set(ITENS_GAMER.map(i => i.categoria))];
+          areaCatalogo.innerHTML = secoes.map(cat => {
+            const itensDaSecao = filtrados.filter(i => i.categoria === cat);
+            return `
+              <div class="section-block">
+                <div class="section-header">
+                  <h2 class="section-title">${cat}</h2>
+                  <button type="button" class="section-link-btn" data-ver-cat="${cat}">
+                    Ver categoria (${itensDaSecao.length})
+                  </button>
+                </div>
+                <div class="products-grid">
+                  ${itensDaSecao.map(criarCardHTML).join("")}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          areaCatalogo.querySelectorAll(".section-link-btn").forEach(b => {
+            b.addEventListener("click", () => {
+              categoriaSelecionada = b.getAttribute("data-ver-cat");
+              desenharCategorias();
+              desenharProdutos();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          });
+        } else {
+          areaCatalogo.innerHTML = `
+            <div class="section-block">
+              <div class="section-header">
+                <h2 class="section-title">${categoriaSelecionada === "Todos" ? "Resultados da busca" : categoriaSelecionada}</h2>
+              </div>
+              <div class="products-grid">
+                ${filtrados.map(criarCardHTML).join("")}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      campoBusca.addEventListener("input", desenharProdutos);
+      limparBusca.addEventListener("click", () => {
+        campoBusca.value = "";
+        desenharProdutos();
+        campoBusca.focus();
+      });
+      linkTopo.addEventListener("click", (e) => {
+        e.preventDefault();
+        categoriaSelecionada = "Todos";
+        campoBusca.value = "";
+        desenharCategorias();
+        desenharProdutos();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      desenharCategorias();
+      desenharProdutos();
+    })();
+  </script>
+</body>
+</html>
